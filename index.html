@@ -1745,6 +1745,12 @@ addToCart(event,name,price*10);
 Итого: <span id="total">0</span> R$
 </p>
 
+<label class="option">
+  <span class="option-left">
+    <input type="checkbox" id="newYearPreorder" style="margin:0;">
+    <span>Предзаказ на Новый год</span>
+  </span>
+</label>
 <input id="name" placeholder="Имя">
 <input id="phone" placeholder="Телефон">
 <input id="address" placeholder="Адрес доставки(ссылка на google maps)">
@@ -2005,8 +2011,12 @@ let promoText=promoApplied
 ? "\nПромокод: "+PROMO_CODE+" (-10%)"
 : "";
 
-let text=
-"Новый заказ\n\n"+
+const orderTitle = document.getElementById('newYearPreorder').checked
+  ? 'Новогодний предзаказ'
+  : 'Новый заказ';
+
+let text =
+orderTitle + "\n\n" +
 "Имя: "+name+"\n"+
 "Телефон: "+phone+"\n"+
 "Адрес: "+address+"\n\n"+
